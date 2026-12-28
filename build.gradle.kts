@@ -31,7 +31,6 @@ repositories {
 refinedarchitect {
     modId = "refinedstorage_mekanism_integration"
     neoForge()
-    sonarQube("refinedmods_refinedstorage-mekanism-integration", "refinedmods")
     publishing {
         maven = true
         curseForge = "1230504"

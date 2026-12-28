@@ -6,10 +6,6 @@ on:
         required: false
         type: boolean
         default: true
-      sonarqube:
-        required: false
-        type: boolean
-        default: ${{ !github.event.pull_request.head.repo.fork }}
       project-name:
         required: true
         type: string
@@ -80,7 +76,6 @@ jobs:
     with:
       version: ${{ needs.extract-version-number.outputs.version }}
       mutation-testing: ${{ inputs.mutation-testing }}
-      sonarqube: ${{ inputs.sonarqube }}
       gametests: ${{ inputs.gametests }}
     secrets: inherit
 

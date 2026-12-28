@@ -9,10 +9,6 @@ on:
         required: false
         type: boolean
         default: true
-      sonarqube:
-        required: false
-        type: boolean
-        default: ${{ !github.event.pull_request.head.repo.fork }}
       gametests:
         required: false
         type: boolean
@@ -28,17 +24,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+          fetch-depth: 0
       - name: Setup Java
         uses: ./.github/actions/setup-java
-      # https://docs.sonarqube.org/latest/analysis/github-integration/
-      - name: Cache SonarQube packages
-        if: ${{ inputs.sonarqube == true }}
-        uses: actions/cache@v4
-        with:
-          path: ~/.sonar/cache
-          key: ${{ runner.os }}-sonar
-          restore-keys: ${{ runner.os }}-sonar
       - name: Build and test
         run: ./gradlew build codeCoverageReportAggregate
         env:
@@ -48,12 +36,6 @@ jobs:
         run: ./gradlew runGameTestServer
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Analyze
-        if: ${{ inputs.sonarqube == true }}
-        run: ./gradlew assemble sonar
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       - name: Publish test report
         uses: mikepenz/action-junit-report@v4
         if: always()
