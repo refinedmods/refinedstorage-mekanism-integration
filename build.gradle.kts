@@ -53,19 +53,28 @@ val mekanismVersion: String by project
 val jeiVersion: String by project
 val emiVersion: String by project
 
+// Dependencies that are only needed when running this mod in development, and should not be exposed to consumers.
+val localRuntime: Configuration by configurations.creating
+configurations.runtimeClasspath {
+    extendsFrom(localRuntime)
+}
+configurations.testRuntimeClasspath {
+    extendsFrom(localRuntime)
+}
+
 dependencies {
     api("com.refinedmods.refinedstorage:refinedstorage-neoforge:${refinedstorageVersion}")
-    // runtimeOnly("com.refinedmods.refinedstorage:refinedstorage-jei-integration-neoforge:${refinedstorageJeiIntegrationVersion}")
-    // runtimeOnly("com.refinedmods.refinedstorage:refinedstorage-emi-integration-neoforge:0.5.0")
+    // localRuntime("com.refinedmods.refinedstorage:refinedstorage-jei-integration-neoforge:${refinedstorageJeiIntegrationVersion}")
+    // localRuntime("com.refinedmods.refinedstorage:refinedstorage-emi-integration-neoforge:0.5.0")
     compileOnlyApi("mekanism:Mekanism:${minecraftVersion}-${mekanismVersion}:api")
-    runtimeOnly("mekanism:Mekanism:${minecraftVersion}-${mekanismVersion}:all") {
+    localRuntime("mekanism:Mekanism:${minecraftVersion}-${mekanismVersion}:all") {
         exclude(group = "com.blamejared.crafttweaker")
     }
-    runtimeOnly("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
-    compileOnlyApi("mezz.jei:jei-${minecraftVersion}-common-api:${jeiVersion}")
+    localRuntime("mezz.jei:jei-${minecraftVersion}-neoforge:${jeiVersion}")
+    compileOnly("mezz.jei:jei-${minecraftVersion}-common-api:${jeiVersion}")
     testCompileOnly("mezz.jei:jei-${minecraftVersion}-common:${jeiVersion}")
-    compileOnlyApi("mezz.jei:jei-${minecraftVersion}-neoforge-api:${jeiVersion}")
-    // runtimeOnly("dev.emi:emi-neoforge:${emiVersion}")
-    compileOnlyApi("dev.emi:emi-neoforge:${emiVersion}")
+    compileOnly("mezz.jei:jei-${minecraftVersion}-neoforge-api:${jeiVersion}")
+    // localRuntime("dev.emi:emi-neoforge:${emiVersion}")
+    compileOnly("dev.emi:emi-neoforge:${emiVersion}")
 }
 
