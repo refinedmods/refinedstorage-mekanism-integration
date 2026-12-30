@@ -13,6 +13,5 @@ jobs:
       project-name: 'Refined Storage - Mekanism Integration'
       announce: true
       mutation-testing: false
-      javadoc: false
       curseforge: true
       modrinth: true

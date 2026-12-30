@@ -206,8 +206,6 @@ The workflow takes care of the following:
 - Running a build.
 - Publishing on [GitHub packages](https://github.com/refinedmods/refinedstorage-mekanism-integration/packages) and
   CreeperHost Maven.
-- Publishing Javadoc
-  on [GitHub pages](https://github.com/refinedmods/refinedstorage-mekanism-integration/tree/gh-pages).
 - Deploying on [GitHub releases](https://github.com/refinedmods/refinedstorage-mekanism-integration/releases).
 - Announcing the release on Discord and Twitter.
 - Creating a PR that merges `main` back into `develop` to get the changes to `CHANGELOG.md` and `build.gradle`
